@@ -1,0 +1,5992 @@
+type: picture-elements
+# 경로를 수정 하세요
+image: https://ha.11q.kr/local/images/605_1702_white4.png
+elements:
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 허브로
+    entity: script.nest_hub_dashboard
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 24%
+      left: 4%
+  - type: icon
+    icon: mdi:image-filter-center-focus-strong
+
+    tap_action:
+      action: call-service
+      service: amcrest.ptz_control
+      service_data:
+        entity_id: camera.amcrest_camera
+        preset: 1
+    styles:
+      icon:
+        - color: '#00FF00'
+    style:
+      --transform: translate(-50%, -50%)
+      background: green
+      border-radius: 50%
+      padding: 10px
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1)
+      color: red
+      top: 4%
+      left: 2%
+  - type: custom:webrtc-camera
+    muted: true
+    url: tuya_url
+    ptz:
+      service: tuya.ptz_control
+      data_left:
+        entity_id: camera.tuya_camera_ip39
+        movement: left
+        travel_time: 0.1
+      data_right:
+        entity_id: camera.tuya_camera_ip39
+        movement: rightTMXO
+        travel_time: 0.1
+      data_up:
+        entity_id: camera.tuya_camera_ip39
+        movement: up
+        travel_time: 0.1
+      data_down:
+        entity_id: camera.tuya_camera_ip39
+        movement: down
+        travel_time: 0.1
+    styles:
+      icon:
+        - color: '#00FF00'
+    style:
+      top: 9%
+      left: 90%
+      width: 14%
+      height: 14%
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+  - type: state-label
+    entity: sensor.date
+    name: 년월일날짜 큰글자
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    styles:
+      name:
+        - font-size: 9px
+    style:
+      top: 16%
+      left: 82%
+      width: 20px
+      height: 20px
+      font-size: 2vW
+      color: blue
+      text-align: left
+  - type: state-label
+    entity: sensor.time
+    name: 시계
+    style:
+      width: 20px
+      height: 20px
+      font-size: 3vW
+      color: green
+      text-align: left
+      top: 20%
+      left: 85%
+  - type: state-label
+    entity: sensor.jeonryeogmiteo_power_a
+    name: '전력사용량: '
+    style:
+      width: 20px
+      height: 20px
+      font-size: 2vW
+      color: red
+      text-align: left
+      top: 27%
+      left: 86%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: HUB Off
+    icon: mdi:view-comfy
+    entity: script.nest_hub_dashboard_turn_off
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 27%
+      left: 4%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: url
+      url_path: https://ha.11q.kr/config/integrations/integration/tuya
+    hold_action:
+      action: none
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: Tuya
+    icon: mdi:link
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 38%
+      left: 4%
+  - type: custom:button-card
+    name: ESPHome
+    icon: mdi:cpu-32-bit
+    show_name: true
+    show_state: false
+    size: 55px
+    tap_action:
+      action: navigate
+      navigation_path: /config/integrations/integration/esphome
+    hold_action:
+      action: none
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - width: 55px
+        - overflow: visible
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 48%
+      left: 4%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: url
+      url_path: https://ha.11q.kr/config/integrations/integration/mqtt
+    
+    hold_action:
+      action: none
+
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: mqtt
+    icon: mdi:link
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 68%
+      left: 4%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+      service: media_player.play_media
+      service_data:
+        entity_id: media_player.google_nest_hub_speaker
+        media_content_id: https://11q.kr/media/piano_playlist.mp3
+        media_content_type: music
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: hub_speaker
+    icon: mdi:speaker-wireless
+    entity: media_player.google_nest_hub_speaker
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 33%
+      left: 96%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+      service: media_player.play_media
+      service_data:
+        entity_id: media_player.google_audio_speaker
+        media_content_id: https://11q.kr/media/piano_playlist.mp3
+        media_content_type: music
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: audio_speaker
+    icon: mdi:speaker-wireless
+    entity: media_player.google_audio_speaker
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 44%
+      left: 96%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+      service: media_player.play_media
+      service_data:
+        entity_id: media_player.google_home_mini_speaker
+        media_content_id: https://11q.kr/media/piano_playlist.mp3
+        media_content_type: music
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: mini_speaker
+    icon: mdi:speaker-wireless
+    entity: media_player.google_home_mini_speaker
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 55%
+      left: 96%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: url
+      url_path: https://ha.11q.kr/5c53de3b_esphome
+    hold_action:
+      action: none
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: esp32수정
+    icon: mdi:cpu-32-bit
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 58%
+      left: 4%
+
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      navigation_path: 
+      url_path: 
+      action: toggle
+      browser_mod:
+        service: 
+        data:
+          code: 
+          message: 
+          path: 
+          entity_id: 
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: 
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: "#00FF00"
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: 
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: 
+          state:
+            - color: 
+          card:
+            - box-shadow: 
+            - background-color: 
+          icon:
+            - color: green
+    name: 복도화장실센서
+    icon: mdi:motion-sensor
+    entity: binary_sensor.pin_esp32_s3_ld2410_out_mmwave_ld2410c_out
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 38%
+      left: 13%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      navigation_path: 
+      url_path: 
+      action: toggle
+      browser_mod:
+        service: 
+        data:
+          code: 
+          message: 
+          path: 
+          entity_id: 
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: 
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: "#00FF00"
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: 
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: 
+          state:
+            - color: 
+          card:
+            - box-shadow: 
+            - background-color: 
+          icon:
+            - color: green
+    name: 거실2412센서
+    icon: mdi:motion-sensor
+    entity: binary_sensor.geosilsenseo_presence
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 52%
+      left: 65%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 서재불
+    entity: switch.seojae_left
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 65%
+      left: 31%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 옷장불
+    entity: light.jageunbang_center
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 51%
+      left: 15%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 작은방불
+    entity: light.jageunbang_left
+    style:
+      opacity: 65%
+      top: 62%
+      left: 15%
+      width: 5%
+      height: 6%
+
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: url
+      url_path: https://ha.11q.kr/nginx_proxy_manager6/0
+    hold_action:
+      action: none
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: icon정보
+    icon: mdi:link
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 90%
+      left: 41%
+
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: url
+      url_path: https://chatgpt.com/
+    hold_action:
+      action: none
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: chtgpt
+    icon: mdi:link
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 90%
+      left: 11%
+
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: url
+      url_path: https://11q.kr/
+    hold_action:
+      action: none
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 11q.kr
+    icon: mdi:link
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 90%
+      left: 17%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: url
+      url_path: https://ha.11q.kr/local_drag_picture_elements_edit
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 그림카드수정
+    icon: mdi:link
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 90%
+      left: 23%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: url
+      url_path: https://dsm.11q.kr/#/signin
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: dsm
+    icon: mdi:link
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 90%
+      left: 29%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: url
+      url_path: http://192.168.0.1:88/ui/
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 공유기
+    icon: mdi:link
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 90%
+      left: 35%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 비상싸이랜book
+    entity: switch.seojaerilrei_l2
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 6%
+      left: 62%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 주방불
+    entity: switch.jubang_left
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 38%
+      left: 53%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 식탁불
+    entity: switch.jubang_center
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 38%
+      left: 59%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: light.ttlto485s3_ip85_light_bogdo
+    name: 복도불
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 52%
+      left: 53%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 거실불
+    entity: light.ttlto485s3_ip85_light_living_room
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 52%
+      left: 59%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 거실2
+    entity: light.ttlto485s3_ip85_light_living_room2
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 65%
+      left: 59%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 소파불
+    entity: light.ttlto485s3_ip85_light_sofa
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 65%
+      left: 53%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 앞불
+    entity: light.ttlto485s3_ip85_light_front
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 78%
+      left: 59%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 안방불연결
+    entity: switch.cimdaemeori_right
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 52%
+      left: 78%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 안방불
+    entity: switch.anbang_center
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 52%
+      left: 72%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 화장대불
+    entity: switch.anbang_left
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 38%
+      left: 84%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 침대불
+    entity: light.cimsil_left
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 65%
+      left: 90%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 문열림동작
+    entity: binary_sensor.door_bell_esp32_ip86_g33_7_door_open_contact
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 25%
+      left: 53%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 현관센서불
+    entity: switch.senseodeung
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 38%
+      left: 45%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      navigation_path: 
+      url_path: 
+      action: toggle
+      browser_mod:
+        service: 
+        data:
+          code: 
+          message: 
+          path: 
+          entity_id: 
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: 
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: "#00FF00"
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: 
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: 
+          state:
+            - color: 
+          card:
+            - box-shadow: 
+            - background-color: 
+          icon:
+            - color: green
+    name: 7인치 화면조정
+    entity: light.7_lvgl_ip44_7inci_hwamyeon_balggi_jojeong
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 65%
+      left: 65%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 스탠드불
+    entity: light.cimsil_center
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 65%
+      left: 72%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 안방(머리)
+    entity: switch.cimdaemeori_right
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 65%
+      left: 84%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: TV_sw
+    entity: switch.lgwifi_tv_sos_center
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 78%
+      left: 65%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 서재콘센트
+    entity: switch.anbang_hwajangsil_switch_3
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 54%
+      left: 31%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      navigation_path: 
+      url_path: 
+      action: more-info
+  
+      browser_mod:
+        service: 
+        data:
+          code: 
+          message: 
+          path: 
+          entity_id: 
+    hold_action:
+      action: none
+
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: 
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: "#00FF00"
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: 
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: 
+          state:
+            - color: 
+          card:
+            - box-shadow: 
+            - background-color: 
+          icon:
+            - color: green
+    name: 서재인체감지
+    entity: binary_sensor.c6_ld2412_ip70_presence
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 51%
+      left: 38%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      navigation_path: 
+      url_path: 
+      action: toggle
+      browser_mod:
+        service: 
+        data:
+          code: 
+          message: 
+          path: 
+          entity_id: 
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: 
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: "#00FF00"
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: 
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: 
+          state:
+            - color: 
+          card:
+            - box-shadow: 
+            - background-color: 
+          icon:
+            - color: green
+    name: 모니터all
+    entity: switch.moniteopeulreogeuall
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 63%
+      left: 38%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: pc_power
+    entity: switch.pc_power
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 74%
+      left: 38%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 카오디오
+    entity: switch.seojaerilrei_l1
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 75%
+      left: 45%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 복도화장불
+    entity: light.bogdo_hwajangsil_center
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 38%
+      left: 19%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 복도샤워불
+    entity: light.bogdo_hwajangsil_center
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 38%
+      left: 31%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 복도화장실팬
+    entity: fan.bogdo_hwajangsil_right
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 38%
+      left: 25%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 안방화장실팬
+    entity: fan.anbanghwajangsil_right
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 28%
+      left: 72%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 안방화장실샤워불
+    entity: switch.anbanghwajangsil_center
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 17%
+      left: 80%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 안방화장불
+    entity: switch.anbanghwajangsil_left
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 39%
+      left: 72%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: more-info
+  
+    hold_action:
+      action: none
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 안화장센서
+    entity: binary_sensor.external_wifi_antenna_esp32_s3_ld2412_mmwave_ld2412_out
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 38%
+      left: 78%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 환기팬30
+    entity: switch.sonoff_air_fan_1_relay
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 25%
+      left: 65%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 현관밖센서
+    entity: binary_sensor.ld2410_media_esp32_ip75_c71564_presence
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 25%
+      left: 33%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 현관불연결
+    entity: switch.ilgwalsodeung_left
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 25%
+      left: 45%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 거실sw
+    entity: sensor.geosilsw_linkquality
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 52%
+      left: 45%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 엘리베이터
+    entity: switch.elbekol
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 25%
+      left: 27%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 현관문열기
+    entity: switch.door_open
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 25%
+      left: 39%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      navigation_path: 
+      url_path: 
+      action: toggle
+      browser_mod:
+        service: 
+        data:
+          code: 
+          message: 
+          path: 
+          entity_id: 
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: 
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: "#00FF00"
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: 
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: 
+          state:
+            - color: 
+          card:
+            - box-shadow: 
+            - background-color: 
+          icon:
+            - color: green
+    name: 에어컨
+    entity: climate.ip136_aircon_control_485
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 77%
+      left: 72%
+
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: perform-action
+      service: media_player.play_media
+      service_data:
+        entity_id: media_player.seojae_pcm5102_audio2_media_player
+        media_content_id: https://ha.11q.kr/local/media/piano_playlist.mp3
+        media_content_type: music
+    hold_action:
+      action: more-info
+ 
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: pcm5102_speaker
+    entity: media_player.seojae_pcm5102_audio2_media_player
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 77%
+      left: 96%
+	  
+
+
+
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: perform-action
+      service: media_player.play_media
+      service_data:
+        entity_id: media_player.seojae_max98357a_tts_ip53_max98357a_tts
+        media_content_id: https://ha.11q.kr/local/media/605-1702.mp3
+        media_content_type: music
+    hold_action:
+      action: more-info
+ 
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: max98357
+    entity: media_player.seojae_max98357a_tts_ip53_max98357a_tts
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 66%
+      left: 96%
+	  
+	  
+	  	  
+
+
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      navigation_path: 
+      url_path: 
+      action: perform-action
+      service: media_player.play_media
+      service_data:
+        entity_id: media_player.seojae_t_display_pcm5102_media_player
+        media_content_id: https://ha.11q.kr/local/media/piano_playlist.mp3
+        media_content_type: music
+      browser_mod:
+        service: 
+        data:
+          code: 
+          message: 
+          path: 
+          entity_id: 
+    hold_action:
+      action: more-info
+ 
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: 
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: "#00FF00"
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: 
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: 
+          state:
+            - color: 
+          card:
+            - box-shadow: 
+            - background-color: 
+          icon:
+            - color: green
+    name: t_speaker
+    entity: media_player.t_display_pcm5102_speaker
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 89%
+      left: 96%
+	  
+
+
+  - type: icon
+    icon: mdi:camera-plus
+    tap_action:
+      action: call-service
+      service: camera.snapshot
+      service_data:
+        entity_id: camera.amcrest_camera
+        filename: >-
+          /config/www/snapshot/snapshot_{{ now().strftime("%Y%m%d-%H%M%S")
+          }}.jpg
+    styles:
+      icon:
+        - color: '#00FF00'
+    style:
+      --transform: translate(-50%, -50%)
+      background: green
+      border-radius: 50%
+      padding: 10px
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1)
+      color: red
+      top: 4%
+      left: 7%
+  - type: icon
+    icon: mdi:camera-outline
+    tap_action:
+      action: call-service
+      service: camera.snapshot
+      service_data:
+        entity_id: camera.amcrest_camera
+        filename: /config/www/snapshot/main_entrance.jpg
+    styles:
+      icon:
+        - color: '#00FF00'
+    style:
+      --transform: translate(-50%, -50%)
+      background: green
+      border-radius: 50%
+      padding: 10px
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1)
+      color: red
+      top: 4%
+      left: 12%
+  - type: icon
+    icon: mdi:send
+    tap_action:
+      action: call-service
+      service: script.camera_snap_photo_sending_2
+    styles:
+      icon:
+        - color: '#00FF00'
+    style:
+      --transform: translate(-50%, -50%)
+      background: green
+      border-radius: 50%
+      padding: 10px
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1)
+      color: blue
+      top: 4%
+      left: 18%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: sensor.smoke_detector_battery
+    name: 연기센서
+    style:
+      color: red
+      text-align: left
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 25%
+      left: 59%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: sensor.nas11qkr_volume_3_volume_used
+    name: nas
+    style:
+      color: red
+      text-align: left
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 6%
+      left: 68%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: sensor.system_monitor_disk_usage
+    name: HAOS디스크
+    style:
+      color: red
+      text-align: left
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 6%
+      left: 74%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: sensor.system_monitor_processor_use
+    name: HAOS_cpu
+    style:
+      color: red
+      text-align: left
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 6%
+      left: 80%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      navigation_path: 
+      url_path: 
+      action: toggle
+      browser_mod:
+        service: 
+        data:
+          code: 
+          message: 
+          path: 
+          entity_id: 
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: 
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: "#00FF00"
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: 
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: 
+          state:
+            - color: 
+          card:
+            - box-shadow: 
+            - background-color: 
+          icon:
+            - color: green
+    entity: sensor.glances_memory_percent
+    name: HAOS memory
+    style:
+      color: red
+      text-align: left
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 17%
+      left: 74%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: binary_sensor.sm_g988n_bluetooth_state
+    name: 9045_state
+    style:
+      color: red
+      text-align: left
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 6%
+      left: 26%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: binary_sensor.sm_f721n_bluetooth_state
+    name: 5763_state
+    style:
+      color: red
+      text-align: left
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 6%
+      left: 32%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: binary_sensor.ble_tracker_9045_ble
+    name: 9045_BLE
+    style:
+      color: red
+      text-align: left
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 6%
+      left: 38%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: binary_sensor.ble_tracker_5763_ble
+    name: 5763_BLE
+    style:
+      color: red
+      text-align: left
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 6%
+      left: 44%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+
+    entity: device_tracker.home_presence_iptime_9045_ip143
+    name: 9045_ip143
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 6%
+      left: 50%
+
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+
+    entity: device_tracker.home_presence_iptime_5763_ip43
+    name: 5763_ip43
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 6%
+      left: 56%
+
+
+  - type: custom:html-template-card
+    content: >
+      <div style="text-align: left; font-size: 1.2em; margin-bottom: 10px;">
+      </div> <span class="mdi mdi-refresh"></span> <span class="mdi
+      mdi-alert"></span> <button style="padding: 5px 5px; font-size: 1em;
+      cursor: pointer; width: 70px; height: 30px; position: absolute; top: 5%;
+      left: 5%
+    styles:
+      icon:
+        - color: '#00FF00'
+    style:
+      color: red
+      aligny: top
+      alignx: left
+      opacity: 1
+      width: 70px
+      height: 30px
+      top: 97%
+      left: 5%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      navigation_path: 
+      url_path: 
+      action: toggle
+      browser_mod:
+        service: 
+        data:
+          code: 
+          message: 
+          path: 
+          entity_id: 
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: 
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: "#00FF00"
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: 
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: 
+          state:
+            - color: 
+          card:
+            - box-shadow: 
+            - background-color: 
+          icon:
+            - color: green
+    icon: mdi:tablet-dashboard
+    name: 7인치 화면46
+    entity: light.7inch_esp32_m8_bookroom_7inci_hwamyeon_balggi_jojeong
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 64%
+      left: 45%
+  - type: custom:webrtc-camera
+    url: >-
+      rtsp://admin:ss163630@@192.168.0.30:554/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif
+    ptz:
+      service: amcrest.ptz_control
+      data_left:
+        entity_id: camera.amcrest_camera
+        movement: left
+        travel_time: 0.1
+      data_right:
+        entity_id: camera.amcrest_camera
+        movement: right
+        travel_time: 0.1
+      data_up:
+        entity_id: camera.amcrest_camera
+        movement: up
+        travel_time: 0.1
+      data_down:
+        entity_id: camera.amcrest_camera
+        movement: down
+        travel_time: 0.1
+    styles:
+      icon:
+        - color: '#00FF00'
+    style:
+      top: 22%
+      left: 16%
+      width: 15%
+      height: 15%
+
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: CATT
+    icon: mdi:view-comfy
+    entity: script.cast_site
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 79%
+      left: 4%
+
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      navigation_path: 
+      url_path: 
+      action: toggle
+      browser_mod:
+        service: 
+        data:
+          code: 
+          message: 
+          path: 
+          entity_id: 
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: 
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: "#00FF00"
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: 
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: 
+          state:
+            - color: 
+          card:
+            - box-shadow: 
+            - background-color: 
+          icon:
+            - color: green
+    name: 4인치 화면조정
+    icon: mdi:tablet-dashboard
+    entity: light.4_lvgl_ip56_4inci_hwamyeon_balggi_jojeong
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 52%
+      left: 85%
+  - type: state-label
+    entity: sensor.ttlto485s3_ip85_temperature_small_room
+    prefix: "작은방온도>"
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    style:
+      font-weight: 
+      top: 82%
+      left: 11%
+      width: 20px
+      height: 20px
+      font-size: 1.0vw
+      color: red
+      text-align: left
+  - type: state-label
+    entity: sensor.ttlto485s3_ip85_temperature_book_room
+    prefix: "서재방온도>"
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    style:
+      font-weight: 
+      top: 82%
+      left: 35%
+      width: 20px
+      height: 20px
+      font-size: 1.0vw
+      color: red
+      text-align: left
+  - type: state-label
+    entity: sensor.nobito_air_humidity
+    prefix: 서재습도
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    style:
+      font-weight: 
+      top: 82%
+      left: 27%
+      width: 20px
+      height: 20px
+      font-size: 1.0vw
+      color: blue
+      text-align: left
+  - type: state-label
+    entity: sensor.ttlto485s3_ip85_temperature_living_room
+    prefix: "거실온도>"
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    style:
+      font-weight: 
+      top: 86%
+      left: 61%
+      width: 20px
+      height: 20px
+      font-size: 1.0vw
+      color: red
+      text-align: left
+  - type: state-label
+    entity: sensor.ttlto485s3_ip85_temperature_big_room
+    prefix: "안방온도>"
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    style:
+      font-weight: 
+      top: 78%
+      left: 83%
+      width: 20px
+      height: 20px
+      font-size: 1.0vw
+      color: red
+      text-align: left
+
+  - type: state-label
+    entity: sensor.system_monitor_memory_free
+    prefix: ha_memory >
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    style:
+      top: 16%
+      left: 52%
+      width: 20px
+      height: 20px
+      font-size: 1vW
+      color: blue
+      text-align: left
+  - type: state-label
+    entity: sensor.nobito_air_pm2_5
+    prefix: 'pm2_5: '
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    style:
+      top: 13%
+      left: 47%
+      width: 20px
+      height: 20px
+      font-size: 1vW
+      color: blue
+      text-align: left
+  - type: state-label
+    entity: sensor.nobito_air_carbon_dioxide
+    prefix: '이산화탄소: '
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    style:
+      top: 16%
+      left: 38%
+      width: 20px
+      height: 20px
+      font-size: 1vW
+      color: blue
+      text-align: left
+  - type: state-label
+    entity: sensor.iptime_uptime_pretty
+    prefix: '공유기가동: '
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    style:
+      top: 13%
+      left: 24%
+      width: 20px
+      height: 20px
+      font-size: 1vW
+      color: blue
+      text-align: left
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: sensor.lights_on_auto_group_list_count
+    name: 전등on
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 89%
+      left: 72%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    entity: sensor.boiler_auto_on_group_list_count
+    name: 보일러on
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 89%
+      left: 78%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: more-info  
+    hold_action:
+      action: perform-action
+      service: media_player.play_media
+      service_data:
+        entity_id: media_player.daemun_605_1702_tts_door_outside_ld2410_max98357a_tts
+        media_content_id: https://ha.11q.kr/local/media/605-1702.mp3
+        media_content_type: music
+
+      
+ 
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: door_speaker
+    entity: media_player.daemun_605_1702_tts_door_outside_ld2410_max98357a_tts
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 22%
+      left: 96%
+	  
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: galaxy_speaker
+    entity: media_player.galaxy_home_mini22
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 89%
+      left: 90%
+  - type: custom:button-card
+    entity: binary_sensor.ld2410_esp32_c3fh4_a1_mmwave_ld2410c_out_gpio5
+    name: 안방센서
+    icon: mdi:motion-sensor
+  
+    show_name: true
+    show_state: true
+    size: 55px
+  
+    tap_action:
+      action: more-info
+  
+    hold_action:
+      action: none
+  
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+  
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+  
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+  
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: green
+  
+      img_cell:
+        - height: 55px
+        - width: 55px
+        - overflow: visible
+  
+    state:
+      - value: "on"
+        styles:
+          icon:
+            - color: yellow
+          card:
+            - background-color: "#88234580"
+            - box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.7)
+          state:
+            - color: blue
+  
+      - value: "off"
+        styles:
+          icon:
+            - color: green
+          card:
+            - background-color: rgba(0, 0, 0, 0.5)
+            - box-shadow: none
+          state:
+            - color: white
+  
+      - value: "unavailable"
+        styles:
+          icon:
+            - color: gray
+          card:
+            - background-color: rgba(80, 80, 80, 0.5)
+          state:
+            - color: red
+  
+    style:
+      opacity: 0.65
+      width: 5%
+      height: 6%
+      top: 65%
+      left: 78%
+
+  - type: state-label
+    entity: sensor.uptime
+    prefix: 'HA booting(85X45): '
+    style:
+      top: 93%
+      left: 44%
+      width: 20px
+      height: 20px
+      font-size: 1vw
+      color: blue
+      text-align: left
+      font-weight: bold
+  - type: state-label
+    entity: sensor.system_boot_time_duration_ko
+    prefix: 부팅경과시간>
+    tap_action:
+      action: more-info
+    hold_action:
+      action: more-info
+    style:
+      top: 87%
+      left: 44%
+      width: 20px
+      height: 20px
+      font-size: 1vw
+      color: blue
+      text-align: left
+      font-weight: bold
+  - type: state-label
+    entity: sensor.sdm660_for_arm64_last_reboot
+    prefix: '차 운전시간: '
+    style:
+      top: 90%
+      left: 44%
+      width: 20px
+      height: 20px
+      font-size: 1vw
+      color: blue
+      text-align: left
+      font-weight: bold
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: more-info
+  
+    hold_action:
+      action: none
+
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: heat
+        styles:
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: blue
+          card:
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+            - background-color: '#88234580'
+          icon:
+            - color: yellow
+    name: H2센서
+    entity: binary_sensor.h2senseo_binary_input_2
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 73%
+      left: 21%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: heat
+        styles:
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: blue
+          card:
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+            - background-color: '#88234580'
+          icon:
+            - color: yellow
+    name: 서재보일러
+    entity: climate.seojae_boilreo
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 74%
+      left: 31%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: heat
+        styles:
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: blue
+          card:
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+            - background-color: '#88234580'
+          icon:
+            - color: yellow
+    name: 작은방보일러
+    entity: climate.jageunbang_boilreo
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 73%
+      left: 15%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: heat
+        styles:
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: blue
+          card:
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+            - background-color: '#88234580'
+          icon:
+            - color: yellow
+    name: 거실보일러
+    entity: climate.geosil_boilreo
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 78%
+      left: 53%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: heat
+        styles:
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: blue
+          card:
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+            - background-color: '#88234580'
+          icon:
+            - color: yellow
+    name: 안방보일러
+    entity: climate.anbang_boilreo
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 77%
+      left: 78%
+  - type: custom:button-card
+    show_name: true
+    show_state: true
+    size: 55px
+    tap_action:
+      action: toggle
+    hold_action:
+      action: more-info
+    styles:
+      card:
+        - overflow: visible
+        - background-color: rgba(0, 0, 0, 0.5)
+        - box-shadow: none
+        - border-radius: 10%
+      name:
+        - font-size: 11px
+        - font-weight: bold
+        - color: white
+        - text-shadow: 0px 0px 4px black
+      state:
+        - font-size: 12px
+        - font-weight: bold
+        - color: null
+        - text-shadow: 0px 0px 4px black
+      icon:
+        - height: 100%
+        - width: 100%
+        - color: '#00FF00'
+      img_cell:
+        - height: 55px
+        - overflow: visible
+        - width: 55px
+    state:
+      - value: 'on'
+        styles:
+          name:
+            - color: null
+          icon:
+            - color: yellow
+          card:
+            - background-color: '#88234580'
+            - box-shadow: 0px 0px 8px rgba(0,0,0,0.7)
+          state:
+            - color: blue
+      - value: 'off'
+        styles:
+          name:
+            - color: null
+          state:
+            - color: null
+          card:
+            - box-shadow: null
+            - background-color: null
+          icon:
+            - color: green
+    name: 2CCTV
+    entity: script.cctvview_ip30_2
+    style:
+      opacity: 65%
+      width: 5%
+      height: 6%
+      top: 15%
+      left: 4%
+  - type: state-label
+    entity: sensor.system_monitor_disk_usage
+    prefix: /config/www/drag/picture_card.yaml를 애드온구성옵션에서 설정
+    tap_action:
+      action: null
+    hold_action:
+      action: null
+    style:
+      top: 96%
+      left: 44%
+      width: 20px
+      height: 20px
+      font-size: 1vw
+      color: '#0200FF'
+      text-align: left
+      font-weight: bold
