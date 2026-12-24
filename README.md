@@ -79,7 +79,7 @@ entity: light.example
 
 사용 중인 편집 페이지:
 
-`https://ha.11q.kr/local_drag_picture_elements_edit`
+`https://dns_url/local_drag_picture_elements_edit`
 
 이 페이지 자체의 HTML/JavaScript는 `S:\www\drag_picture_elements_edit\` 폴더에 존재하지 않았으므로, 이번 저장소에는 카드 YAML과 백업만 업로드합니다.
 
