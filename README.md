@@ -83,3 +83,48 @@ entity: light.example
 
 이 페이지 자체의 HTML/JavaScript는 `S:\www\drag_picture_elements_edit\` 폴더에 존재하지 않았으므로, 이번 저장소에는 카드 YAML과 백업만 업로드합니다.
 
+## 화면별 사용 안내
+
+### 1. 전체 편집 화면
+
+![drag picture elements editor 전체 화면](docs/images/01-editor-overview.png)
+
+상단에는 `view`, `yaml`, `yaml + view` 모드가 있습니다. 아래 도구 모음에서 실행 취소, 다시 실행, YAML 저장·불러오기·복사, 확대/축소, 격자, 위치 초기화를 사용할 수 있습니다.
+
+### 2. YAML + 미리보기
+
+![YAML과 미리보기 화면](docs/images/02-yaml-preview.png)
+
+`yaml + view`는 왼쪽에 YAML 편집 영역을, 오른쪽에 실제 카드 미리보기를 동시에 표시합니다. YAML의 `name`, `entity`, `style`, 위치 값을 수정하면서 결과를 확인할 수 있습니다.
+
+### 3. 버튼 카드 수정
+
+![버튼 카드 수정 화면](docs/images/03-card-editor.png)
+
+`버튼 카드수정` 메뉴에서는 선택한 `custom:button-card`의 속성을 편집합니다. 대표적으로 다음 항목을 수정할 수 있습니다.
+
+- `name`: 화면에 표시되는 이름
+- `entity`: Home Assistant 엔티티 ID
+- `show_state`, `show_name`: 이름과 상태 표시 여부
+- `size`: 아이콘 크기
+- `tap_action`: 클릭 동작
+- `top`, `left`, `width`, `height`: 위치와 크기
+
+변경 후 `변경` 또는 `적용`을 사용하고, 필요하면 `Undo`로 되돌립니다.
+
+### 4. 엔티티 검색·선택
+
+![엔티티 검색 및 선택 화면](docs/images/04-entity-selector.png)
+
+`entity` 편집 화면에서는 현재 엔티티와 검색 결과를 비교할 수 있습니다. 이름이나 엔티티 ID를 검색한 뒤 원하는 행의 `선택` 버튼을 누르면 해당 엔티티가 적용됩니다. `복사`와 `entity 적용` 버튼으로 검색 결과를 현재 카드에 반영할 수 있습니다.
+
+## 권장 편집 순서
+
+1. `picture_card.yaml`을 백업합니다.
+2. 편집 페이지에서 `YAML 파일 열기` 또는 `서버 YAML 가져오기`를 사용합니다.
+3. `yaml + view`에서 카드와 YAML을 동시에 확인합니다.
+4. 요소를 드래그하거나 카드 수정 메뉴에서 속성을 변경합니다.
+5. 엔티티가 잘못되면 `entity` 검색·선택 화면에서 다시 지정합니다.
+6. `YAML 복사` 또는 `파일 저장`으로 결과를 보관합니다.
+7. Home Assistant 대시보드에 적용한 후 브라우저를 새로 고칩니다.
+
